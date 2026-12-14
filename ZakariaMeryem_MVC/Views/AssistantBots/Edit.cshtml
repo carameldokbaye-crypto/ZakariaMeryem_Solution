@@ -1,0 +1,10 @@
+﻿@model ZakariaMeryem_MVC.Entity.AssistantBot
+<h2>Modifier l'Assistant IA</h2>
+<form asp-action="Edit" method="post" class="card p-4 bg-white" style="max-width:600px;">
+    <input type="hidden" asp-for="Id" />
+    <div class="mb-3"><label>Nom</label><input asp-for="Name" class="form-control" required /></div>
+    <div class="mb-3"><label>Description</label><input asp-for="Description" class="form-control" required /></div>
+    <div class="mb-3"><label>System Prompt</label><textarea asp-for="SystemPrompt" class="form-control" rows="3" required></textarea></div>
+    <div class="form-check mb-3"><input asp-for="IsActive" class="form-check-input" /><label>Actif</label></div>
+    <button type="submit" class="btn btn-primary">Mettre à jour</button>
+</form>

@@ -1,0 +1,9 @@
+﻿@model IEnumerable<ZakariaMeryem_MVC.Entity.AssistantBot>
+@{ ViewData["Title"] = "Assistants IA"; }
+<div class="d-flex justify-content-between mb-3"><h2>Assistants IA</h2><a asp-action="Create" class="btn btn-success">+ Nouveau</a></div>
+<table class="table table-bordered bg-white"><thead class="table-dark"><tr><th>Nom</th><th>Description</th><th>Actif</th><th>Actions</th></tr></thead><tbody>
+@foreach (var item in Model) {
+    <tr><td class="fw-bold">@item.Name</td><td>@item.Description</td><td>@item.IsActive</td>
+    <td class="d-flex gap-1"><a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning">Modifier</a>
+    <form asp-action="Delete" asp-route-id="@item.Id" method="post"><button type="submit" class="btn btn-sm btn-danger">Supprimer</button></form></td></tr>
+}</tbody></table>

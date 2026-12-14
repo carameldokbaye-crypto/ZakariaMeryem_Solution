@@ -1,0 +1,19 @@
+﻿@{
+    ViewData["Title"] = "Accueil";
+}
+
+<div class="text-center py-5">
+    <h1 class="display-4 fw-bold text-success">Assistant Intelligent ASP.NET Core MVC</h1>
+    <p class="lead text-muted mt-3">Projet de fin de module .NET • Architecture MVC • Entity Framework Core • SQL Server</p>
+    <div class="mt-4">
+        @if (User.Identity != null && User.Identity.IsAuthenticated)
+        {
+            <a asp-controller="Chat" asp-action="Index" class="btn btn-success btn-lg px-5">Ouvrir mon espace Chatbot IA</a>
+        }
+        else
+        {
+            <a asp-area="Identity" asp-page="/Account/Login" class="btn btn-success btn-lg me-2">Se connecter</a>
+            <a asp-area="Identity" asp-page="/Account/Register" class="btn btn-outline-dark btn-lg">Créer un compte</a>
+        }
+    </div>
+</div>
